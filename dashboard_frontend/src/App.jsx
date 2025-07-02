@@ -61,7 +61,6 @@ export default function App() {
     fetchData();
   }, []);
 
-  // Refresh data function
   const refreshData = () => {
     setError(null);
     const fetchData = async () => {
@@ -100,13 +99,13 @@ export default function App() {
 
   return (
     <div className="flex h-screen bg-gray-50">
-      {/* Sidebar - Removed transitions */}
+      {/* Sidebar */}
       <div className={`${sidebarCollapsed ? 'w-16' : 'w-64'} bg-white border-r border-gray-200 flex flex-col`}>
         {/* Sidebar Header */}
         <div className="p-4 border-b border-gray-200">
           <div className="flex items-center justify-between">
             {!sidebarCollapsed && (
-              <h2 className="text-lg font-semibold text-gray-900">Dashboard</h2>
+              <h2 className="text-lg font-semibold text-gray-900 pl-4">Dashboard</h2>
             )}
             <button
               onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -191,9 +190,9 @@ export default function App() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top Header */}
-        <div className="bg-white border-b border-gray-200 px-6 py-4">
+        <div className="bg-white border-b border-gray-200 px-6 py-3">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-semibold text-gray-900">Analytics Dashboard</h1>
+            <h1 className="text-xl font-semibold text-gray-900">Analytics Dashboard</h1>
             <div className="flex items-center space-x-4">
               {error ? (
                 <>
@@ -227,30 +226,30 @@ export default function App() {
           )}
         </div>
 
-        {/* Dashboard Content */}
-        <div className="flex-1 overflow-y-auto p-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          
+        {/* Dashboard Content - Fixed Height Layout */}
+        <div className="flex-1 p-4 overflow-hidden">
+          <div className="h-full flex flex-col gap-4">
+            {/* Top 2 Charts */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 h-1/2">
               {/* Line Chart Card */}
-              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                <div className="mb-6">
-                  <h3 className="text-lg font-medium text-gray-900">Trend Analysis</h3>
-                  <p className="text-sm text-gray-500">Daily performance metrics</p>
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                <div className="mb-3">
+                  <h3 className="text-base font-medium text-gray-900">Trend Analysis</h3>
+                  <p className="text-xs text-gray-500">Daily performance metrics</p>
                 </div>
-                <ResponsiveContainer width="100%" height={300}>
+                <ResponsiveContainer width="100%" height="85%">
                   <LineChart data={data.line?.map((v, i) => ({ name: `Day ${i + 1}`, value: v })) || []}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                     <XAxis 
                       dataKey="name" 
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fontSize: 12, fill: '#64748b' }}
+                      tick={{ fontSize: 10, fill: '#64748b' }}
                     />
                     <YAxis 
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fontSize: 12, fill: '#64748b' }}
+                      tick={{ fontSize: 10, fill: '#64748b' }}
                     />
                     <Tooltip 
                       contentStyle={{
@@ -265,31 +264,32 @@ export default function App() {
                       dataKey="value" 
                       stroke="#3B82F6" 
                       strokeWidth={2}
-                      dot={{ fill: '#3B82F6', strokeWidth: 2, r: 4 }}
+                      dot={{ fill: '#3B82F6', strokeWidth: 2, r: 3 }}
+                      isAnimationActive={false}
                     />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
 
               {/* Bar Chart Card */}
-              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                <div className="mb-6">
-                  <h3 className="text-lg font-medium text-gray-900">Category Performance</h3>
-                  <p className="text-sm text-gray-500">Comparative analysis by category</p>
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                <div className="mb-3">
+                  <h3 className="text-base font-medium text-gray-900">Category Performance</h3>
+                  <p className="text-xs text-gray-500">Comparative analysis by category</p>
                 </div>
-                <ResponsiveContainer width="100%" height={300}>
+                <ResponsiveContainer width="100%" height="85%">
                   <BarChart data={data.bar?.map((v, i) => ({ name: `Item ${i + 1}`, value: v })) || []}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                     <XAxis 
                       dataKey="name" 
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fontSize: 12, fill: '#64748b' }}
+                      tick={{ fontSize: 10, fill: '#64748b' }}
                     />
                     <YAxis 
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fontSize: 12, fill: '#64748b' }}
+                      tick={{ fontSize: 10, fill: '#64748b' }}
                     />
                     <Tooltip 
                       contentStyle={{
@@ -299,27 +299,36 @@ export default function App() {
                         boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)'
                       }}
                     />
-                    <Bar dataKey="value" fill="#10B981" radius={[4, 4, 0, 0]} />
+                    <Bar 
+                      dataKey="value" 
+                      fill="#10B981" 
+                      radius={[4, 4, 0, 0]}
+                      isAnimationActive={false}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
+            </div>
 
+            {/* Bottom 3 Charts */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 h-1/2">
               {/* Pie Chart Card */}
-              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                <div className="mb-6">
-                  <h3 className="text-lg font-medium text-gray-900">Distribution Overview</h3>
-                  <p className="text-sm text-gray-500">Segment breakdown analysis</p>
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                <div className="mb-3">
+                  <h3 className="text-base font-medium text-gray-900">Distribution</h3>
+                  <p className="text-xs text-gray-500">Segment breakdown</p>
                 </div>
-                <ResponsiveContainer width="100%" height={300}>
+                <ResponsiveContainer width="100%" height="85%">
                   <PieChart>
                     <Pie 
                       data={data.pie || []} 
                       cx="50%" 
                       cy="50%" 
-                      outerRadius={100}
+                      outerRadius={60}
                       dataKey="value" 
                       label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
                       labelLine={false}
+                      isAnimationActive={false}
                     >
                       {(data.pie || []).map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -338,12 +347,12 @@ export default function App() {
               </div>
 
               {/* Area Chart Card */}
-              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                <div className="mb-6">
-                  <h3 className="text-lg font-medium text-gray-900">Volume Analysis</h3>
-                  <p className="text-sm text-gray-500">Cumulative performance tracking</p>
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                <div className="mb-3">
+                  <h3 className="text-base font-medium text-gray-900">Volume Analysis</h3>
+                  <p className="text-xs text-gray-500">Cumulative tracking</p>
                 </div>
-                <ResponsiveContainer width="100%" height={300}>
+                <ResponsiveContainer width="100%" height="85%">
                   <AreaChart data={data.area?.map((v, i) => ({ name: `T${i + 1}`, value: v })) || []}>
                     <defs>
                       <linearGradient id="colorArea" x1="0" y1="0" x2="0" y2="1">
@@ -355,12 +364,12 @@ export default function App() {
                       dataKey="name" 
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fontSize: 12, fill: '#64748b' }}
+                      tick={{ fontSize: 10, fill: '#64748b' }}
                     />
                     <YAxis 
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fontSize: 12, fill: '#64748b' }}
+                      tick={{ fontSize: 10, fill: '#64748b' }}
                     />
                     <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                     <Tooltip 
@@ -377,26 +386,25 @@ export default function App() {
                       stroke="#F59E0B" 
                       strokeWidth={2}
                       fillOpacity={1} 
-                      fill="url(#colorArea)" 
+                      fill="url(#colorArea)"
+                      isAnimationActive={false}
                     />
                   </AreaChart>
                 </ResponsiveContainer>
               </div>
-            </div>
 
-            {/* Radar Chart - Full Width */}
-            <div className="mt-8 bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-              <div className="mb-6">
-                <h3 className="text-lg font-medium text-gray-900">Multi-Dimensional Analysis</h3>
-                <p className="text-sm text-gray-500">Comparative radar view across multiple metrics</p>
-              </div>
-              <div className="flex justify-center">
-                <ResponsiveContainer width="100%" height={400}>
+              {/* Radar Chart Card */}
+              <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                <div className="mb-3">
+                  <h3 className="text-base font-medium text-gray-900">Multi-Metrics</h3>
+                  <p className="text-xs text-gray-500">Comparative radar view</p>
+                </div>
+                <ResponsiveContainer width="100%" height="85%">
                   <RadarChart data={data.radar || []}>
                     <PolarGrid stroke="#f1f5f9" />
                     <PolarAngleAxis 
                       dataKey="subject" 
-                      tick={{ fontSize: 12, fill: '#64748b' }}
+                      tick={{ fontSize: 9, fill: '#64748b' }}
                     />
                     <Radar 
                       name="Series A" 
@@ -405,6 +413,7 @@ export default function App() {
                       fill="#3B82F6" 
                       fillOpacity={0.2}
                       strokeWidth={2}
+                      isAnimationActive={false}
                     />
                     <Radar 
                       name="Series B" 
@@ -413,10 +422,12 @@ export default function App() {
                       fill="#10B981" 
                       fillOpacity={0.2}
                       strokeWidth={2}
+                      isAnimationActive={false}
                     />
                     <Legend 
                       wrapperStyle={{
-                        paddingTop: '20px'
+                        paddingTop: '10px',
+                        fontSize: '12px'
                       }}
                     />
                     <Tooltip 
